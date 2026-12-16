@@ -1,4 +1,4 @@
-# Portable Dictionary and Thesaurus 1.0.5
+# Portable Dictionary and Thesaurus 1.0.6
 
 [![Build](https://github.com/Crotalus65/portable-dictionary/actions/workflows/build.yml/badge.svg)](https://github.com/Crotalus65/portable-dictionary/actions/workflows/build.yml)
 [![Latest release](https://img.shields.io/github/v/release/Crotalus65/portable-dictionary?label=download)](https://github.com/Crotalus65/portable-dictionary/releases/latest)
@@ -16,6 +16,15 @@ A compact, offline Windows 10/11 x64 dictionary and thesaurus built with C#, Win
 3. The executable is not code-signed, so Windows SmartScreen may show "Windows protected your PC" the first time. Choose **More info**, then **Run anyway**.
 
 Each release page also lists SHA-256 checksums for the archives and offers the matching source archive. Usage instructions appear in the User Guide shown when the program starts and in [docs/USER_GUIDE.md](docs/USER_GUIDE.md).
+
+## Version 1.0.6
+
+Two independent options are available in **Menu** and on the tray icon's right-click menu. Both are off by default. Click an option to toggle its check mark.
+
+- **Start with Windows** opens this copy of Dictionary when you sign in to your Windows account.
+- **Start minimized to taskbar** starts Dictionary with a taskbar button. Click it to restore the window or use the lookup shortcut right away. This works for both manual and automatic launches.
+
+Enable both to have Dictionary ready on the taskbar at sign-in.
 
 ## Version 1.0.5
 
@@ -52,13 +61,15 @@ Version 1.0.1 retains the first-lookup initialization retry from 1.0 and the ear
 
 ## Run the portable release
 
-1. Extract the entire `Portable-Dictionary-1.0.5-Windows-x64.zip` archive to a writable local folder or USB drive.
-2. Open the extracted `Dictionary-1.0.5` folder and run `Dictionary.exe`.
+1. Extract the entire `Portable-Dictionary-1.0.6-Windows-x64.zip` archive to a writable local folder or USB drive.
+2. Open the extracted `Dictionary-1.0.6` folder and run `Dictionary.exe`.
 3. No separate .NET installation, first-run download, database conversion, account, or network connection is required.
 
-If an earlier version is still running, choose **Exit** from its tray menu before launching 1.0.5. All releases intentionally use the same single-instance and global-shortcut identity.
+If an earlier version is still running, choose **Exit** from its tray menu before launching 1.0.6. All releases intentionally use the same single-instance and global-shortcut identity.
 
-Keep `data/dictionary.db`, `Assets`, and `licenses` beside the executable. Settings are written to `settings.json` beside `Dictionary.exe`; no registry or AppData settings are used. If that file cannot be written, the app continues with in-memory settings and shows a brief nonblocking warning.
+Keep `data/dictionary.db`, `Assets`, and `licenses` beside the executable. Dictionary saves text size, the lookup shortcut and the minimized startup preference in `settings.json` beside `Dictionary.exe`. If the file is read-only, Dictionary warns you and keeps the previous startup preference.
+
+**Start with Windows** applies to your Windows account on this PC. Enabling it registers this executable under `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run` as `Portable Dictionary and Thesaurus`. Turning it off removes this copy's entry. If you move the folder or upgrade to a new location, enable the option in the new copy to replace the old path. A removable drive must be available at sign-in. Turn the option off before deleting Dictionary.
 
 ## Use
 
@@ -68,7 +79,7 @@ Keep `data/dictionary.db`, `Assets`, and `licenses` beside the executable. Setti
 - **Back / Alt+Left:** return to the preceding lookup without adding another history entry. When viewing the guide, return to the current lookup first.
 - **Ctrl+L:** focus the word field and select its contents.
 - **Escape or X:** hide to the tray; the global shortcut remains active.
-- **Tray icon:** restore the window. The tray and main menus provide text sizing, shortcut reassignment, User Guide, and genuine Exit.
+- **Tray icon:** restore the window. The tray and main menus provide text sizing, shortcut reassignment, both startup options, User Guide, and Exit.
 - **Menu > User Guide:** reopen the complete instructions. About information and the OEWN, CC BY 4.0, and Princeton WordNet notice links are at the bottom.
 - **Text size:** 9–20 point system UI font; the layout reflows with window size and Windows display scaling.
 
@@ -129,13 +140,13 @@ The script runs all tests, publishes a self-contained `win-x64` Release build, a
 
 ## Verification status
 
-For this revision, **82 .NET tests** pass, including guide navigation/history, current-shortcut expansion, notice links, conservative notice formatting, delayed clipboard rendering, newer-copy rejection, first-capture retries, focus changes, bounded waits, and older-settings migration; the Windows application compiles and publishes for x64. The Python importer/data suite has **3 passes and 1 skip** because upstream archives are not included in the source ZIP. The Windows executable was **not run in this Linux environment**, so guide layout, initial notice focus, real-editor/browser capture, and other Windows GUI behaviors remain manual verification items. See `docs/VERIFICATION.md` for the current record and checklist.
+The suite includes 82 cross-platform .NET tests and a Windows test that exercises startup registration in a temporary registry key. The Python importer and database checks use the bundled dictionary. The upstream hash check requires the original archives. See [the verification checklist](docs/VERIFICATION.md) for sign-in, taskbar, tray and shortcut checks on Windows.
 
 ## Repository
 
 - `src/` holds the Windows Forms application and the core lookup library, `tests/` the xUnit suite, `tools/` the data import, build and release-notes scripts, and `docs/` the build, verification and user-guide documents.
 - Every push is tested, published and packaged on a Windows runner by the [Build workflow](.github/workflows/build.yml); the archives from each run are kept for 30 days as a workflow artifact.
-- A release is cut by pushing a version tag that matches `APP_VERSION` in `tools/build.py`, for example `v1.0.5`, or by running the Build workflow manually on `main` with **Publish a release** enabled. The workflow then publishes the portable archive, the source archive and their SHA-256 checksums on the [Releases](https://github.com/Crotalus65/portable-dictionary/releases) page, with notes drawn from this README's section for that version.
+- A release is cut by pushing a version tag that matches `APP_VERSION` in `tools/build.py`, for example `v1.0.6`, or by running the Build workflow manually on `main` with **Publish a release** enabled. The workflow then publishes the portable archive, the source archive and their SHA-256 checksums on the [Releases](https://github.com/Crotalus65/portable-dictionary/releases) page, with notes drawn from this README's section for that version.
 
 ## Licenses and attribution
 

@@ -16,11 +16,21 @@ Escape and the window's X button hide Dictionary to the system tray. The lookup 
 
 Choose Menu > Exit, or Exit from the tray menu, to quit the program.
 
+## Startup options
+
+Open Menu or right-click the Dictionary icon in the system tray. Both options are off by default. Click either option to turn it on or off. A check mark means it is on.
+
+Start with Windows opens Dictionary when you sign in to your Windows account. If you move Dictionary or upgrade to a different folder, turn this option on in the new copy. Turn it off before removing the program.
+
+Start minimized to taskbar puts Dictionary on the taskbar each time it starts, even when you open it yourself. Click its taskbar button to open the window, or use the lookup shortcut to look up a word immediately.
+
+Turn on both options to have Dictionary ready on the taskbar when you sign in.
+
 ## Text size and window position
 
 Menu > Text size provides Smaller, Larger, and Reset. These adjust the text in the word field, results, and this guide.
 
-Each new launch opens Dictionary at its default size and position. Moving or resizing the window changes it for the rest of that session, including later lookups and tray restores. A complete Exit followed by a new launch restores the default. Your text size and lookup shortcut are remembered between sessions.
+The first time you see the window in each session, it uses the default size and position. Moving or resizing the window changes it for the rest of that session, including later lookups and tray restores. Your text size and lookup shortcut are remembered between sessions.
 
 ## Change the lookup shortcut
 

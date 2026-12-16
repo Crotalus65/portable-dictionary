@@ -23,6 +23,7 @@
     <Compile Include="..\..\src\Dictionary.App\Services\LookupNavigation.cs" Link="LookupNavigation.cs" />
     <Compile Include="..\..\src\Dictionary.App\Services\UserGuideDocument.cs" Link="UserGuideDocument.cs" />
     <Compile Include="..\..\src\Dictionary.App\Services\LicenseText.cs" Link="LicenseText.cs" />
+    <Compile Include="..\..\src\Dictionary.App\Services\WindowsStartup.cs" Link="WindowsStartup.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="..\..\data\dictionary.db" Link="data\dictionary.db" CopyToOutputDirectory="PreserveNewest" />

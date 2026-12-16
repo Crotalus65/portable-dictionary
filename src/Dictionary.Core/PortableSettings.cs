@@ -7,6 +7,7 @@ public sealed class AppSettings
     public int SchemaVersion { get; set; } = 1;
     public float TextSize { get; set; } = 10f;
     public string Shortcut { get; set; } = "Ctrl+Alt+D";
+    public bool StartMinimized { get; set; }
 
     public void Normalize()
     {

@@ -9,6 +9,7 @@ public sealed class MainForm : Form
     private readonly LookupService _lookup;
     private readonly DatasetInfo _datasetInfo;
     private readonly PortableSettingsStore _settingsStore;
+    private readonly WindowsStartup _windowsStartup = new(Application.ExecutablePath);
     private readonly AppSettings _settings;
     private readonly string? _startupWarning;
     private readonly SelectedTextCapture _capture = new();
@@ -48,6 +49,8 @@ public sealed class MainForm : Form
         MinimumSize = new Size(440, 340);
         StartPosition = FormStartPosition.Manual;
         Bounds = WindowPlacement.CreateDefault();
+        if (_settings.StartMinimized)
+            WindowState = FormWindowState.Minimized;
         KeyPreview = true;
         _appIcon = LoadIcon();
         Icon = _appIcon;
@@ -158,6 +161,9 @@ public sealed class MainForm : Form
         textSize.DropDownItems.Add("Reset", null, (_, _) => ApplyTextSize(10f, true));
         menu.Items.Add(textSize);
         menu.Items.Add("Lookup shortcut…", null, (_, _) => ChangeShortcut());
+        menu.Items.Add(new ToolStripSeparator());
+        AddStartupOptions(menu);
+        menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("User Guide", null, (_, _) =>
         {
             ShowUserGuide();
@@ -165,6 +171,54 @@ public sealed class MainForm : Form
         });
         menu.Items.Add("Exit", null, (_, _) => ExitApplication());
     }
+
+    private void AddStartupOptions(ContextMenuStrip menu)
+    {
+        var startWithWindows = new ToolStripMenuItem("Start with Windows");
+        var startMinimized = new ToolStripMenuItem("Start minimized to taskbar");
+        menu.Items.Add(startWithWindows);
+        menu.Items.Add(startMinimized);
+        menu.Opening += (_, _) =>
+        {
+            startMinimized.Checked = _settings.StartMinimized;
+            try
+            {
+                startWithWindows.Checked = _windowsStartup.IsEnabled();
+                startWithWindows.Enabled = true;
+                startWithWindows.ToolTipText = string.Empty;
+            }
+            catch (Exception ex) when (IsStartupAccessError(ex))
+            {
+                startWithWindows.Checked = false;
+                startWithWindows.Enabled = false;
+                startWithWindows.ToolTipText = "Unable to read Windows startup settings. " + ex.Message;
+            }
+        };
+        startWithWindows.Click += (_, _) =>
+        {
+            try
+            {
+                _windowsStartup.SetEnabled(!startWithWindows.Checked);
+            }
+            catch (Exception ex) when (IsStartupAccessError(ex))
+            {
+                ShowWarning("Could not change Start with Windows. " + ex.Message);
+            }
+        };
+        startMinimized.Click += (_, _) =>
+        {
+            var previous = _settings.StartMinimized;
+            _settings.StartMinimized = !previous;
+            if (!_settingsStore.Save(_settings, out _))
+            {
+                _settings.StartMinimized = previous;
+                ShowWarning("Could not save Start minimized to taskbar. Check write access to settings.json beside Dictionary.exe.");
+            }
+        };
+    }
+
+    private static bool IsStartupAccessError(Exception ex) =>
+        ex is IOException or UnauthorizedAccessException or System.Security.SecurityException;
 
     private void OnInitialShown(object? sender, EventArgs e)
     {
@@ -289,6 +343,11 @@ public sealed class MainForm : Form
 
     private void FocusWord()
     {
+        if (WindowState == FormWindowState.Minimized)
+        {
+            ActiveControl = _wordBox;
+            return;
+        }
         _wordBox.Focus();
         _wordBox.SelectAll();
     }

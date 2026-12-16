@@ -69,13 +69,17 @@ public sealed class CoreTests
         {
             var path = Path.Combine(directory.FullName, "settings.json");
             var store = new PortableSettingsStore(path);
-            var settings = new AppSettings { TextSize = 14, Shortcut = "Ctrl+Shift+F7" };
+            var settings = new AppSettings { TextSize = 14, Shortcut = "Ctrl+Shift+F7", StartMinimized = true };
             Assert.True(store.Save(settings, out var warning));
             Assert.Null(warning);
             var loaded = store.Load();
             Assert.Null(loaded.Warning);
             Assert.Equal(14, loaded.Settings.TextSize);
             Assert.Equal("Ctrl+Shift+F7", loaded.Settings.Shortcut);
+            Assert.True(loaded.Settings.StartMinimized);
+            loaded.Settings.StartMinimized = false;
+            Assert.True(store.Save(loaded.Settings, out _));
+            Assert.False(store.Load().Settings.StartMinimized);
         }
         finally
         {
@@ -99,6 +103,7 @@ public sealed class CoreTests
             Assert.Null(loaded.Warning);
             Assert.Equal(14, loaded.Settings.TextSize);
             Assert.Equal("Ctrl+Shift+F7", loaded.Settings.Shortcut);
+            Assert.False(loaded.Settings.StartMinimized);
             Assert.True(store.Save(loaded.Settings, out _));
             using var saved = System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
             foreach (var property in new[] { "WindowX", "WindowY", "WindowWidth", "WindowHeight" })
@@ -145,6 +150,7 @@ public sealed class CoreTests
             Assert.NotNull(result.Warning);
             Assert.Equal(10, result.Settings.TextSize);
             Assert.Equal("Ctrl+Alt+D", result.Settings.Shortcut);
+            Assert.False(result.Settings.StartMinimized);
         }
         finally
         {
